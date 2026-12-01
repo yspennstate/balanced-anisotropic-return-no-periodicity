@@ -1,0 +1,313 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Local return without spatial periodicity in balanced walks]{Local return without spatial periodicity in balanced anisotropic walks}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G50, 60J10, 05C81}
+\keywords{anisotropic random walk, local return asymptotic, parity-tail condition, Nash inequality, Feynman--Kac domination}
+
+\begin{document}
+
+\begin{abstract}
+For a balanced nearest-neighbor Markov chain on $\mathbb{Z}$ with transition probabilities $p_j$ to each neighbor and holding probability $1 - 2 p_j$ at site $j$, assume that $\inf_j p_j \ge \omega > 0$. We prove that the existence of a single holding site $a$ with $p_a < 1/2$ automatically implies the vertical parity-tail condition $\sup_{n \ge 1} \sqrt{n} \sup_{N \ge n} \sum_{m = n}^N (u_{2m + 2}(i) - u_{2m + 1}(i)) < \infty$, with an explicit bound $2 D_i / \sqrt{2 n + 1}$ and without any reciprocal-average or periodicity assumption. Conjugation by alternating signs maps the lower spectral edge to a continuous-time chain with killing at rate $2(1 - 2 p_j)$, where a single killing site forces $O(t^{-3/2})$ diagonal decay via a Nash heat-kernel bound and a coupled lifetime estimate. Combined with the local return theorem of Cs\'aki and F\"oldes (2024), this yields the planar asymptotic $\mathbb{P}(C_{2n} = (0, 0)) \sim (4\pi p_0 \sqrt{\gamma - 1}\, n)^{-1}$ for every uniformly elliptic balanced environment with equal one-sided reciprocal averages, removing both spatial periodicity and any separate parity hypothesis.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Consider the planar nearest-neighbor random walk $C_n = (X_n, Y_n)$ on $\ZZ^2$ started at $(0, 0)$ that moves from $(x, j)$ to $(x, j \pm 1)$ with probability $p_j$ each and to $(x \pm 1, j)$ with probability $h_j = 1/2 - p_j$ each. Throughout, we assume $0 < p_j \le 1/2$ for all $j \in \ZZ$ and that there exists at least one site $a \in \ZZ$ with $p_a < 1/2$ (so the vertical coordinate $Y_n$ has positive holding probability $r_a = 1 - 2 p_a > 0$ at $a$). Write $u_k(i) = (P^k)_{i, i}$ for the return probability of the vertical chain $Y_n$ started at $i$, and consider the equal one-sided reciprocal-average condition
+\begin{equation}\label{eq:avg}
+\frac{1}{n} \sum_{j = 1}^n p_{\pm j}^{-1} = 2\gamma + o(n^{-\eta}), \qquad \gamma > 1, \quad \eta > \frac{1}{2},
+\end{equation}
+meaning that both the $+j$ and $-j$ averages converge to the same limit $2\gamma$ at rate $o(n^{-\eta})$.
+
+Cs\'aki and F\"oldes~\cite[Theorem~1.1]{CF} (recalled as~\cite[Theorem~15]{survey}) proved that if~\eqref{eq:avg} holds, $\inf_j p_j \ge \omega > 0$, and the vertical chain satisfies the parity-tail condition
+\begin{equation}\label{eq:parity}
+\sup_{n \ge 1} \sqrt{n} \sup_{N \ge n} \sum_{m = n}^N \bigl(u_{2m + 2}(0) - u_{2m + 1}(0)\bigr) < \infty,
+\end{equation}
+then the planar return probabilities satisfy
+\begin{equation}\label{eq:return}
+\PP\bigl(C_{2n} = (0, 0)\bigr) \sim \frac{1}{4\pi p_0 \sqrt{\gamma - 1}\, n} \qquad (n \to \infty).
+\end{equation}
+Condition~\eqref{eq:parity} originates in Stenlund's discrete-time local limit theorem~\cite[Theorem~2, condition~(A4)]{St}; it is automatic for lazy vertical chains ($p_j \le 1/4$, see~\cite[Remark~5]{survey}) and for periodic environments (\cite[Theorem~12]{survey}). Question~8 of Cs\'aki and F\"oldes~\cite{survey} asks for the equal-mean local return asymptotic~\eqref{eq:return} under assumptions weaker than spatial periodicity.
+
+Here we prove that uniform ellipticity $\inf_j p_j \ge \omega > 0$ together with a single holding site $r_a > 0$ implies~\eqref{eq:parity} unconditionally (without invoking~\eqref{eq:avg} or periodicity), thereby making~\eqref{eq:parity} redundant in~\cite[Theorem~1.1]{CF}.
+
+\begin{theorem}[Local return without spatial periodicity]\label{thm:main}
+Suppose~\eqref{eq:avg} holds and $p_j \ge \omega > 0$ for every $j \in \ZZ$. Then~\eqref{eq:return} holds; neither spatial periodicity nor a separate parity-tail hypothesis is needed.
+\end{theorem}
+
+The mechanism is captured by an exact spectral symmetry of the vertical transition operator $P$. Conjugating $I + P$ by the unitary alternating-sign operator $(J f)(j) = (-1)^j f(j)$ converts the lower spectral edge $\lambda = -1$ into the killed continuous-time generator $I - P + 2 R$, where $R = \operatorname{diag}(r_j)$ multiplies by the holding probabilities $r_j = 1 - 2 p_j \ge 0$. By Feynman--Kac domination, retaining only a single killing site $a$ with $2 r_a > 0$ accelerates the continuous-time diagonal return decay from $t^{-1/2}$ to $t^{-3/2}$ (Lemma~\ref{lem:killed}), because a walk surviving to time $t$ must avoid death across $t/3$ before and after an unkilled Nash transition step. Integrating $t^{-3/2}$ over $[2n + 1, \infty)$ immediately bounds the signed parity tail by $O(n^{-1/2})$.
+
+Table~\ref{tab:notation} collects the notation used throughout the paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (all kernels are indexed by starting site first).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$C_n = (X_n, Y_n)$ & Planar anisotropic walk started at $(0, 0)$ \\
+$p_j, h_j, r_j$ & Vertical step prob $p_j \in [\omega, 1/2]$, horizontal prob $1/2 - p_j$, holding prob $1 - 2 p_j$ \\
+$\omega, M, m_j$ & Lower bound $p_j \ge \omega > 0$, $M = (2\omega)^{-1}$, reversible mass $m_j = (2 p_j)^{-1} \in [1, M]$ \\
+$P, R, J, u_k(i)$ & Vertical transition kernel, $\operatorname{diag}(r_j)$, $(Jf)(j) = (-1)^j f(j)$, return $(P^k)_{i, i}$ \\
+$\mathcal{E}(f, f), \nu_i$ & Dirichlet form $\langle f, (I - P)f\rangle_m$ and probability spectral measure of $P$ at $\one_i / \sqrt{m_i}$ \\
+$L, Q_t, k_t$ & Generator $P - I$, semigroup $e^{t L}$, density $Q_t(i, j) / m_j$ \\
+$a, \kappa, T, T^*$ & Holding site ($r_a > 0$), killing rate $\kappa > 0$, killed lifetime $T$, dominating lifetime $T^*$ \\
+$Q_t^{(\kappa)}, k_t^{(\kappa)}$ & One-site killed semigroup $e^{t(L - \kappa \one_a)}$ and its density relative to $m$ \\
+$q, d, B_d, D_i$ & Killing prob $\kappa / (\kappa + 2 p_a)$, distance $|i - a|$, survival and killed-diagonal constants \\
+$\gamma, \eta, c$ & Reciprocal-average parameters in~\eqref{eq:avg} and planar constant $(4\pi p_0 \sqrt{\gamma - 1})^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Heat-kernel bound and one-site killing decay}\label{sec:killing}
+
+Because $m_j p_j = 1/2$, the measure $m_j = (2 p_j)^{-1} \in [1, M]$ is reversible for $P$, making $P$ a self-adjoint contraction on $\ell^2(m)$ with Dirichlet form
+\begin{equation}\label{eq:energy}
+\mathcal{E}(f, f) = \langle f, (I - P) f \rangle_m = \frac{1}{2} \sum_{j \in \ZZ} |f(j + 1) - f(j)|^2.
+\end{equation}
+
+\begin{lemma}[Explicit Nash heat-kernel bound]\label{lem:nash}
+If $\omega \le p_j \le 1/2$ for all $j \in \ZZ$ and $M = (2\omega)^{-1}$, then the continuous-time transition density $k_t(i, j) = Q_t(i, j) / m_j$ satisfies
+\begin{equation}\label{eq:heat}
+k_t(i, j) \le 2 M^{3/2} t^{-1/2} \qquad (t > 0,\; i, j \in \ZZ).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For finitely supported real $f$, telescoping $f^2$ from $-\infty$ and applying Cauchy--Schwarz yields $\|f\|_\infty^2 \le 2 \|f\|_2 \|\nabla f\|_2$. Combining this with $\|f\|_2^2 \le \|f\|_\infty \|f\|_1$ gives $\|f\|_2^6 \le 4 \|\nabla f\|_2^2 \|f\|_1^4$. Since $1 \le m_j \le M$,~\eqref{eq:energy} gives the weighted Nash inequality
+\begin{equation}\label{eq:nashineq}
+\|f\|_{2, m}^6 \le 8 M^3 \mathcal{E}(f, f) \|f\|_{1, m}^4,
+\end{equation}
+which extends to complex $f \in \ell^1(m) \cap \ell^2(m)$ via $|f|$. Setting $v(t) = \|Q_t f\|_{2, m}^2$ and $L = \|f\|_{1, m}$, mass conservation and~\eqref{eq:nashineq} give $v'(t) = -2 \mathcal{E}(Q_t f, Q_t f) \le -v(t)^3 / (4 M^3 L^4)$. Integrating from $0$ to $t$ yields $v(t) \le (2 M^3 / t)^{1/2} L^2$. By self-adjointness and the semigroup property, $\|Q_t\|_{1 \to \infty} \le \|Q_{t/2}\|_{1 \to 2}^2 \le 2 M^{3/2} t^{-1/2}$; applying this to $\one_j / m_j$ (which has $\ell^1(m)$ norm $1$) proves~\eqref{eq:heat}.
+\end{proof}
+
+Now fix a site $a \in \ZZ$ and a killing rate $\kappa > 0$, kill the continuous-time vertical chain (generator $L f(j) = p_j[f(j + 1) + f(j - 1) - 2 f(j)]$) at rate $\kappa$ while at $a$, and denote its lifetime by $T$. Set
+\begin{equation}\label{eq:constants}
+q = \frac{\kappa}{\kappa + 2 p_a}, \qquad d = |i - a|, \qquad
+B_d = \frac{(d + (1 - q)/q) / \sqrt{\omega} + 1 / (2\omega q)}{1 - e^{-1}}.
+\end{equation}
+
+\begin{lemma}[One-site killing survival bound]\label{lem:survive}
+For every $t > 0$ and $i \in \ZZ$, $\PP_i(T > t) \le B_d t^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+Away from killing, the embedded jump chain is simple symmetric random walk on $\ZZ$. Upon each visit to $a$, killing precedes the next jump with probability $q$, and conditional on the outcome the holding time is exponential of rate $2 p_a + \kappa \ge 2\omega$; at every other site $j$, the holding rate is $2 p_j \ge 2\omega$. Replacing every holding time (including the final holding time before death) by an exponential of rate $2\omega$ on the same jump-and-killing trajectory produces a pathwise dominating lifetime $T^* \ge T$ whose number of failed killing attempts is geometric on $\{0, 1, \dots\}$ with success probability $q$.
+
+For continuous-time simple symmetric walk with jump rate $\omega$ in each direction, put
+\[
+s(\lambda) = \frac{2\omega}{\lambda + 2\omega}, \qquad
+\rho(\lambda) = \frac{\lambda + 2\omega - \sqrt{\lambda(\lambda + 4\omega)}}{2\omega} \qquad (\lambda > 0).
+\]
+The first-hit Laplace transform from distance $d$ is $\rho(\lambda)^d$ (the bounded solution of $(\lambda + 2\omega) h_j = \omega(h_{j - 1} + h_{j + 1})$ with $h_0 = 1$). Each failed attempt at $a$ contributes one holding time, one jump, and a return from distance $1$, hence factor $s\rho$; retaining the final holding time factor $s$ before death yields the exact transform
+\begin{equation}\label{eq:lifetime}
+\EE_i e^{-\lambda T^*} = \frac{s \rho^d q}{1 - (1 - q) s \rho}.
+\end{equation}
+For $0 < \lambda \le 1$, $\sqrt{\lambda^2 + 4\omega\lambda} \le \lambda + 2\sqrt{\omega\lambda}$ implies $1 - \rho \le \sqrt{\lambda / \omega}$, $1 - s \le \lambda / (2\omega)$, and $1 - s\rho \le \sqrt{\lambda / \omega} + \lambda / (2\omega)$. Since $1 - q / (1 - (1 - q) u) \le ((1 - q) / q)(1 - u)$ for $u \in (0, 1)$ and $1 - \rho^d \le d(1 - \rho)$, we obtain
+\[
+1 - \EE_i e^{-\lambda T^*} \le (1 - s) + d(1 - \rho) + \frac{1 - q}{q}(1 - s\rho)
+\le \left(\frac{d + (1 - q)/q}{\sqrt{\omega}} + \frac{1}{2\omega q}\right) \sqrt{\lambda}.
+\]
+For $t \ge 1$, setting $\lambda = 1 / t$ in $(1 - e^{-1})\PP_i(T^* > t) \le \EE_i(1 - e^{-T^* / t})$ proves the claim; for $0 < t < 1$, the bound holds directly because $\PP_i(T > t) \le 1 < (2\omega q(1 - e^{-1}))^{-1} \le B_d$.
+\end{proof}
+
+Let $Q_t^{(\kappa)} = e^{t(L - \kappa \one_a)}$ be the one-site killed semigroup with density $k_t^{(\kappa)}(i, j) = Q_t^{(\kappa)}(i, j) / m_j$. By Feynman--Kac positivity, $0 \le k_t^{(\kappa)} \le k_t$.
+
+\begin{lemma}[Killed diagonal decay]\label{lem:killed}
+For every $t > 0$ and $i \in \ZZ$,
+\begin{equation}\label{eq:killbound}
+Q_t^{(\kappa)}(i, i) \le D_i t^{-3/2}, \qquad D_i = 6\sqrt{3}\, m_i M^{3/2} B_{|i - a|}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $s = t / 3$. By symmetry, the semigroup property, Lemma~\ref{lem:nash}, and Lemma~\ref{lem:survive},
+\begin{align*}
+k_t^{(\kappa)}(i, i)
+&= \sum_{z, w \in \ZZ} m_z m_w k_s^{(\kappa)}(i, z) k_s^{(\kappa)}(z, w) k_s^{(\kappa)}(w, i) \\
+&\le 2 M^{3/2} s^{-1/2} \left(\sum_{z \in \ZZ} m_z k_s^{(\kappa)}(i, z)\right)^{\!2}
+= 2 M^{3/2} s^{-1/2} \PP_i(T > s)^2
+\le 6\sqrt{3}\, M^{3/2} B_{|i - a|}^2 t^{-3/2}.
+\end{align*}
+Multiplying by $m_i$ converts density to $Q_t^{(\kappa)}(i, i)$.
+\end{proof}
+
+\section{Parity-tail theorem and proof of Theorem~\ref{thm:main}}\label{sec:parity}
+
+\begin{theorem}[Unconditional single-holding-site parity bound]\label{thm:parity}
+Suppose $p_j \ge \omega > 0$ for all $j \in \ZZ$, and choose a site $a \in \ZZ$ with $r_a = 1 - 2 p_a > 0$. Defining $B_d$ and $D_i$ by~\eqref{eq:constants} and~\eqref{eq:killbound} with $\kappa = 2 r_a$, we have for every $i \in \ZZ$ and all integers $0 \le n \le N$,
+\begin{equation}\label{eq:tailbound}
+\sum_{m = n}^N \bigl(u_{2m + 2}(i) - u_{2m + 1}(i)\bigr) \le \frac{2 D_i}{\sqrt{2 n + 1}}.
+\end{equation}
+In particular,~\eqref{eq:parity} holds with its left-hand side bounded above by $\sqrt{2}\, D_0$.
+\end{theorem}
+
+\begin{proof}
+Let $R$ denote multiplication by $(r_j)_{j \in \ZZ}$. Direct calculation on the off-diagonal and diagonal entries of $P$ gives $J P J = -P + 2 R$, and hence
+\begin{equation}\label{eq:conjugate}
+J(I + P) J = I - P + 2 R.
+\end{equation}
+Because $J$ is unitary on $\ell^2(m)$ and preserves diagonal matrix elements, the spectral theorem and Feynman--Kac domination (dropping all killing sites except $a$) yield
+\begin{equation}\label{eq:edge}
+F_i(t) := \int_{-1}^{1} e^{-t(1 + \lambda)}\,\nu_i(\mathrm{d}\lambda)
+= \bigl(e^{-t(I - P + 2 R)}\bigr)(i, i)
+\le Q_t^{(2 r_a)}(i, i) \le D_i t^{-3/2}.
+\end{equation}
+In particular, $F_i(t) \to 0$ as $t \to \infty$, so $\nu_i(\{-1\}) = 0$.
+
+Now $u_k(i) = \int_{-1}^{1} \lambda^k\,\nu_i(\mathrm{d}\lambda)$. On $[0, 1]$, $\lambda^{2m + 2} - \lambda^{2m + 1} \le 0$. On $[-1, 0)$, writing $b = -\lambda \in (0, 1)$, we have $\sum_{m = n}^N b^{2m + 1}(1 + b) \le b^{2n + 1} / (1 - b)$ and $b \le e^{-(1 - b)}$, so Tonelli's theorem and~\eqref{eq:edge} give
+\begin{align*}
+\sum_{m = n}^N \bigl(u_{2m + 2}(i) - u_{2m + 1}(i)\bigr)
+&\le \int_{(-1, 0)} \frac{e^{-(2n + 1)(1 + \lambda)}}{1 + \lambda}\,\nu_i(\mathrm{d}\lambda) \\
+&= \int_{2n + 1}^\infty \int_{(-1, 0)} e^{-t(1 + \lambda)}\,\nu_i(\mathrm{d}\lambda)\,\mathrm{d}t
+\le \int_{2n + 1}^\infty D_i t^{-3/2}\,\mathrm{d}t = \frac{2 D_i}{\sqrt{2 n + 1}}.
+\end{align*}
+Setting $n = 0$ also establishes finiteness of the unweighted supremum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $\gamma > 1$ in~\eqref{eq:avg}, there exists at least one site $a$ with $p_a < 1/2$. Theorem~\ref{thm:parity} at $i = 0$ verifies condition~(iii) of Cs\'aki--F\"oldes~\cite[Theorem~1.1]{CF}, while~\eqref{eq:avg} and $p_j \ge \omega > 0$ are conditions~(i) and~(ii). Hence~\eqref{eq:return} follows.
+\end{proof}
+
+\section{Nonperiodic examples, sharpness, and computations}\label{sec:examples}
+
+Theorem~\ref{thm:main} covers genuinely nonperiodic environments with no bounded-gap or ergodic structure. Three explicit families with $\gamma = 3/2$ and every $1/2 < \eta < 1$ are:
+\begin{enumerate}
+\item \emph{Unbounded vertical-only blocks}: set $p_0 = 1/2$, concatenate alternating blocks of length $\ell_k = \lceil \log_2(k + 1) \rceil$ with $p_j = 1/2$ and $p_j = 1/4$ on $j \ge 1$, and mirror $p_{-j} = p_j$; then $\sum_{j = 1}^n p_{\pm j}^{-1} = 3 n + O(\log(n + 2))$ and $\PP(C_{2n} = 0) \sim (\pi \sqrt{2}\, n)^{-1}$ even though $p_0 = 1/2$ has no holding at the origin.
+\item \emph{Cosine quasiperiodic}: $p_j^{-1} = 3 + 0.6 \cos(2\pi \alpha j)$ with $\alpha = (\sqrt{5} - 1)/2$, giving $O(1)$ reciprocal-sum error and $\inf_j p_j \ge 1 / 3.6$.
+\item \emph{Mirrored Sturmian}: $p_0 = 1/3$ and $p_{\pm j}^{-1} = 3 + 0.4(b_j - \alpha)$ where $b_j = \lfloor (j + 1)\alpha \rfloor - \lfloor j \alpha \rfloor$, again with $O(1)$ reciprocal-sum error and nonperiodic irrational symbol frequency $\alpha$.
+\end{enumerate}
+
+Both the single-holding-site hypothesis and the $n^{-1/2}$ exponent in Theorem~\ref{thm:parity} are sharp:
+\begin{itemize}
+\item When $p_j = 1/2$ everywhere (no holding site), $u_{2m + 1} = 0$ and $\sum_{m = n}^N (u_{2m + 2} - u_{2m + 1}) \sim 2\sqrt{N / \pi} \to \infty$ as $N \to \infty$.
+\item For a single holding site $p_0 = p \in (0, 1/2)$ and $p_j = 1/2$ for $j \ne 0$ ($r = 1 - 2 p$), renewal at $0$ gives the return generating function $U(z) = [r(1 - z) + 2 p \sqrt{1 - z^2}]^{-1}$ and purely continuous spectral density on $(-1, 1)$
+\begin{equation}\label{eq:density}
+v(\lambda) = \frac{2 p \sqrt{1 - \lambda^2}}{\pi \bigl(r^2 (1 - \lambda)^2 + 4 p^2 (1 - \lambda^2)\bigr)},
+\end{equation}
+normalized to $\int_{-1}^1 v(\lambda)\,\mathrm{d}\lambda = 1$ (substituting $\lambda = \cos\theta$, $t = \tan(\theta / 2)$). Near $\lambda = -1 + x$, $v(-1 + x) \sim p\sqrt{2 x} / (2\pi r^2)$ (converting the free $x^{-1/2}$ edge into $x^{1/2}$ without opening a spectral gap), whereas $v(1 - x) \sim (2\pi p \sqrt{2 x})^{-1}$. Rescaling $x = y / (2 n)$ in $A_n = \sum_{m = n}^\infty (u_{2m + 2} - u_{2m + 1})$ yields the exact sharp limit
+\begin{equation}\label{eq:sharp}
+\lim_{n \to \infty} \sqrt{n}\, A_n = \frac{4 p - 1}{8 p \sqrt{\pi} (1 - 2 p)^2},
+\end{equation}
+which is strictly positive for every $p \in (1/4, 1/2)$ and diverges as $p \uparrow 1/2$.
+\end{itemize}
+
+The standalone Python script \texttt{verify\_exact.py} archived in the public repository audits exact two-step and homogeneous rational return identities (e.g., at $p = 2/5$, $u_2 = 17/50$, $u_4 = 963/5000$, $u_6 = 1309/10000$), tests~\eqref{eq:nashineq} across $480$ finite-support cases, verifies~\eqref{eq:conjugate} and Feynman--Kac domination on $120$ random chains, audits~\eqref{eq:lifetime} across $1{,}500$ parameter combinations, confirms normalization of~\eqref{eq:density} and~\eqref{eq:sharp} at $p = 1/3$ ($\sqrt{n} A_n \approx 0.634708$ versus $9 / (8\sqrt{\pi}) = 0.634713\ldots$), and checks Theorem~\ref{thm:parity} on the mirrored logarithmic-block chain. Figures~\ref{fig:parity},~\ref{fig:planar}, and~\ref{fig:spectral} display deterministic Markov and spectral calculations for these environments (computed via exact boundary-free real-space recursion on $[-400, 400]^2$ through $n = 400$, yielding $n\PP(C_{2n} = 0) / c = 0.999319$ for the cosine walk and $0.997807$ for the Sturmian walk). Removing the uniform ellipticity condition $\inf_j p_j > 0$ (for example, when $p_{\pm 2^k} = 1 / (3 + k)$ satisfies~\eqref{eq:avg} with $\inf_j p_j = 0$), proving convergence rates, and treating unequal one-sided means remain open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_one_site_killing_parity_decay.pdf}
+\caption{Parity-tail calculations for the mirrored logarithmic-block environment ($p_0 = 1/2$, holding site $a = 2$ with $p_a = 1/4$, $\omega = 1/4$, $\kappa = 1$, $D_0 = 4708.006\ldots$). (a) Absolute alternating tail $H_{n, 4096}(0)$ alongside the proved signed-tail upper envelope $2 D_0 / \sqrt{2 n + 1}$. (b) Comparison of $H_{n, 4096}(0)$ and $|S_{n, 4096}(0)|$.}
+\label{fig:parity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_nonperiodic_return_convergence.pdf}
+\caption{Direct boundary-free real-space Markov evolution on $[-400, 400]^2$ through $n = 400$ for the cosine quasiperiodic ($c = 0.405142\ldots$) and mirrored Sturmian ($c = 0.337619\ldots$) environments. (a) $n\PP(C_{2n} = 0)$ and theoretical limits. (b) Ratios $n\PP(C_{2n} = 0) / c$.}
+\label{fig:planar}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_spectral_edge_and_holding_site_effect.pdf}
+\caption{Single holding site ($p_0 = 1/3$, $p_j = 1/2$ for $j \ne 0$) versus the free chain. (a) Exact spectral densities near the lower edge $x = 1 + \lambda$, shifting from $x^{-1/2}$ to $x^{1/2}$ without creating a spectral gap. (b) Integrated lower-edge transforms comparing free $t^{-1/2}$ decay against killed $t^{-3/2}$ decay.}
+\label{fig:spectral}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the anisotropic random-walk local limit theorem and Question~8 of E.~Cs\'aki and A.~F\"oldes~\cite{CF,survey} and on the balanced-environment parity-tail condition of M.~Stenlund~\cite{St}. While the planar return asymptotic under~\eqref{eq:avg}--\eqref{eq:parity} is prior work~\cite{CF}, the explicit Nash and one-site killing bounds (Lemmas~\ref{lem:nash}--\ref{lem:killed}), the unconditional single-holding-site derivation of~\eqref{eq:parity} (Theorem~\ref{thm:parity}), the removal of periodicity and parity assumptions from Theorem~\ref{thm:main}, and the sharp single-defect spectral analysis~\eqref{eq:density}--\eqref{eq:sharp} are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/balanced-anisotropic-return-no-periodicity}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify\_exact.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{CF,survey,St}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample and sharpness constructions on small and boundary cases (including the no-holding-site obstruction, the exact single-defect spectral density~\eqref{eq:density}, and the $\inf_j p_j = 0$ scope boundary), exact rational and spectral Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as omitting the final exponential holding factor $s$ in~\eqref{eq:lifetime}, claiming an absolute-value bound on alternating sums, or dropping the uniform lower bound $\inf_j p_j > 0$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{CF,survey,St}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational Markov enumeration with double-precision spectral and matrix-exponential checks (tolerance $10^{-12}$) across 480 finite-support Nash inequalities, 120 conjugation and Feynman--Kac matrix checks, 1500 lifetime-transform parameter checks, single-defect quadrature at $n \le 50000$, and direct boundary-free real-space planar recursions through $n \le 400$ (vertical horizon $n \le 4096$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{CF}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{On the local time of anisotropic random walk on $\mathbb{Z}^2$},
+J. Theor. Probab. \textbf{37} (2024), 1654--1673,
+\href{https://doi.org/10.1007/s10959-023-01297-y}{doi:10.1007/s10959-023-01297-y}.
+
+\bibitem{survey}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Some open questions about the anisotropic random walks},
+Entropy \textbf{26} (2024), 1082,
+\href{https://doi.org/10.3390/e26121082}{doi:10.3390/e26121082}.
+
+\bibitem{St}
+M.~Stenlund,
+\emph{A local limit theorem for random walks in balanced environments},
+Electron. Commun. Probab. \textbf{18} (2013), no.~19, 1--13,
+\href{https://doi.org/10.1214/ECP.v18-2336}{doi:10.1214/ECP.v18-2336}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
